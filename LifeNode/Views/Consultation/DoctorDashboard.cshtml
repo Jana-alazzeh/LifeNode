@@ -1,0 +1,116 @@
+﻿@model LifeNode.Models.DoctorDashboardViewModel
+
+@{
+    ViewData["Title"] = "My Dashboard";
+    var themeColor = "#4A080E";
+}
+
+<style>
+    .dashboard-section {
+        background-color: #f8f9fa;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+    .request-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        margin-bottom: 1rem;
+    }
+    .patient-info {
+        display: flex;
+        align-items: center;
+    }
+    .patient-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: @themeColor;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-right: 15px;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 style="color: @themeColor; font-family: 'Georgia', serif;">My Consultation Dashboard</h2>
+        <p class="text-muted">Manage your patient requests and active conversations.</p>
+    </div>
+
+    <!-- Pending Requests Section -->
+    <div class="dashboard-section">
+        <h3 style="color: @themeColor;">Pending Requests (@Model.PendingRequests.Count)</h3>
+        <hr />
+        @if (Model.PendingRequests.Any())
+        {
+            @foreach (var request in Model.PendingRequests)
+            {
+                <div class="request-card">
+                    <div class="patient-info">
+                        <div class="patient-avatar">@request.Patient.FullName.ToUpper()[0]</div>
+                        <div>
+                            <h5 class="mb-0">@request.Patient.FullName</h5>
+                            <small class="text-muted">Requested on @request.RequestDate.ToString("MMM dd, yyyy")</small>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <form asp-action="ApproveRequest" method="post" class="d-inline">
+                            <input type="hidden" name="requestId" value="@request.Id" />
+                            <button type="submit" class="btn btn-success">Approve</button>
+                        </form>
+                        <form asp-action="RejectRequest" method="post" class="d-inline">
+                            <input type="hidden" name="requestId" value="@request.Id" />
+                            <button type="submit" class="btn btn-danger">Reject</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">You have no pending requests.</p>
+        }
+    </div>
+
+    <!-- Active Consultations Section -->
+    <div class="dashboard-section">
+        <h3 style="color: @themeColor;">Active Consultations (@Model.ActiveConsultations.Count)</h3>
+        <hr />
+        @if (Model.ActiveConsultations.Any())
+        {
+            @foreach (var consultation in Model.ActiveConsultations)
+            {
+                <div class="request-card">
+                    <div class="patient-info">
+                        <div class="patient-avatar">@consultation.Patient.FullName.ToUpper()[0]</div>
+                        <div>
+                            <h5 class="mb-0">@consultation.Patient.FullName</h5>
+                            <small class="text-muted">Approved on @consultation.ResponseDate?.ToString("MMM dd, yyyy")</small>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        @* ▼▼▼ هذا هو الرابط الذي سيفتح صفحة المحادثة ▼▼▼ *@
+                        <a asp-controller="Chat" asp-action="Room" asp-route-consultationId="@consultation.Id" class="btn" style="background-color: @themeColor; color: white;">
+                            <i class="bi bi-chat-dots-fill"></i> Open Chat
+                        </a>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">You have no active consultations.</p>
+        }
+    </div>
+</div>

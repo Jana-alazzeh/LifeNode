@@ -1,0 +1,112 @@
+﻿@{
+    Layout = null;
+}
+@model LifeNode.Models.RegisterViewModel
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Sign Up - LifeNode</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #F5F5F5;
+        }
+
+        .auth-body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="auth-card text-center">
+        <div class="text-start mb-3">
+            <a href="/User/Login" style="color: white; text-decoration: none; font-size: 0.8rem;">
+                <i class="bi bi-arrow-left"></i> Back to login
+            </a>
+        </div>
+
+        <h2 class="mb-4" style="font-family: serif; font-weight: bold;">Sign Up</h2>
+
+        <form asp-action="Register" method="post" enctype="multipart/form-data">
+
+            <div class="auth-input-group">
+                <i class="bi bi-person-badge auth-icon"></i>
+                <select name="Role" id="roleSelect" class="form-control auth-input">
+                    <option value="Donor">Donor / Receiver</option>
+                    <option value="Doctor">Doctor</option>
+                </select>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="bi bi-envelope auth-icon"></i>
+                <input type="email" name="Email" class="form-control auth-input" placeholder="Email ID" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="bi bi-person auth-icon"></i>
+                <input type="text" name="FullName" class="form-control auth-input" placeholder="Your Name" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="bi bi-lock auth-icon"></i>
+                <input type="password" name="Password" class="form-control auth-input" placeholder="Password" required>
+            </div>
+
+            <div id="bloodSection" class="auth-input-group">
+                <i class="bi bi-droplet auth-icon"></i>
+                <select name="BloodType" class="form-control auth-input">
+                    <option value="">Select Blood Type</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+
+            <div id="doctorFields" style="display:none;">
+                <div class="auth-input-group">
+                    <i class="bi bi-journal-medical auth-icon"></i>
+                    <input type="text" name="Specialty" class="form-control auth-input" placeholder="Medical Specialty">
+                </div>
+                <div class="auth-input-group">
+                    <i class="bi bi-file-earmark-medical auth-icon"></i>
+                    <input type="file" name="MedicalCertificate" id="MedicalCertificate" class="form-control auth-input" />
+                    <small class="text-white-50">Upload Certificate (PDF/Image)</small>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth-submit mt-3">Sign Up</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('roleSelect').addEventListener('change', function () {
+            var doctorFields = document.getElementById('doctorFields');
+            var bloodSection = document.getElementById('bloodSection');
+
+            if (this.value === 'Doctor') {
+                doctorFields.style.display = 'block';
+                bloodSection.style.display = 'none';
+            } else {
+                doctorFields.style.display = 'none';
+                bloodSection.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

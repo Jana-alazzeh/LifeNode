@@ -1,0 +1,80 @@
+﻿@model IEnumerable<LifeNode.Models.MedicalDevice>
+
+@{
+    ViewData["Title"] = "Medical Equipment";
+}
+
+<section style="background-color: #F5F5F5; min-height: 100vh; padding: 50px 0;">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar for Filter & Search -->
+            <div class="col-md-3">
+                <div class="p-4 shadow-sm" style="background-color: #D9d9d9d9; border-radius: 30px; border: 2px solid #4A080E;">
+                    <h5 class="fw-bold mb-3" style="color: #4A080E;">Search</h5>
+                    <div class="input-group mb-4">
+                        <input type="text" class="form-control" placeholder="Search device..." style="border-radius: 15px 0 0 15px; border: 1px solid #4A080E;">
+                        <button class="btn" style="background-color: #4A080E; color: white; border-radius: 0 15px 15px 0;"><i class="bi bi-search"></i></button>
+                    </div>
+
+                    <h5 class="fw-bold mb-3" style="color: #4A080E;">Filter by Type</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="loan">
+                        <label class="form-check-label" for="loan">Loan (إعارة)</label>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="donation">
+                        <label class="form-check-label" for="donation">Donation (تبرع)</label>
+                    </div>
+
+                    <a asp-action="Create" class="btn w-100" style="background-color: #4A080E; color: white; border-radius: 15px; font-weight: bold; padding: 12px;">
+                        + Add New Device
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content: Equipment List -->
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 style="color: #4A080E; font-family: 'Georgia', serif; font-weight: bold;">Available Equipment</h2>
+                    <span class="badge" style="background-color: #4A080E; padding: 10px 20px; border-radius: 10px;">
+                        Total: @(Model?.Count() ?? 0)
+                    </span>
+                </div>
+
+                <div class="row g-4">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-md-6">
+                                <div class="p-3 shadow-sm d-flex h-100" style="background-color: #D4A5A5; border-radius: 20px; color: #4A080E; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                                    <img src="~/uploads/@item.ImageUrl" style="width: 120px; height: 120px; border-radius: 15px; object-fit: cover;" onerror="this.src='/images/service-equip.png'" />
+                                    <div class="ms-3 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold mb-1">@item.DeviceName</h5>
+                                            <p class="mb-1" style="font-size: 0.85rem;"><i class="bi bi-info-circle me-1"></i> Condition: @item.Status</p>
+                                            <p class="mb-1" style="font-size: 0.85rem;"><i class="bi bi-geo-alt-fill me-1"></i> Location: @item.Location</p>
+                                        </div>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none fw-bold mt-2" style="color: #4A080E;">Details ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <!-- رسالة تشجيعية في حال كانت القائمة فارغة -->
+                        <div class="col-12 text-center p-5 mt-3" style="background-color: #FDFCF0; border: 2px dashed #4A080E; border-radius: 30px;">
+                            <i class="bi bi-box-seam" style="font-size: 3.5rem; color: #4A080E;"></i>
+                            <h3 class="mt-3 fw-bold" style="color: #4A080E;">No equipment available yet</h3>
+                            <p class="text-muted">Be the first to help someone in need by sharing your medical equipment.</p>
+                            <a asp-action="Create" class="btn mt-3 px-5" style="background-color: #4A080E; color: white; border-radius: 15px; padding: 12px; font-weight: bold;">
+                                Add Equipment Now
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

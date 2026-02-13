@@ -1,0 +1,215 @@
+﻿@model LifeNode.Models.ConsultationRequest
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Chat";
+    var currentUserId = UserManager.GetUserId(User);
+    var otherPerson = Model.DoctorId == currentUserId ? Model.Patient : Model.Doctor;
+    var themeColor = "#4A080E";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+<style>
+    .chat-container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1 );
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 80vh;
+    }
+    .chat-header {
+        background-color: @themeColor;
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        font-family: 'Georgia', serif;
+    }
+    .chat-box {
+        flex-grow: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        background-color: #fdfcf0;
+    }
+    .message {
+        display: flex;
+        margin-bottom: 1rem;
+        max-width: 75%;
+    }
+    .message-content {
+        padding: 10px 15px;
+        border-radius: 18px;
+        line-height: 1.4;
+    }
+    .sent {
+        margin-left: auto;
+        flex-direction: row-reverse;
+    }
+    .sent .message-content {
+        background-color: @themeColor;
+        color: white;
+        border-bottom-right-radius: 3px;
+    }
+    .received {
+        margin-right: auto;
+    }
+    .received .message-content {
+        background-color: #e9ecef;
+        color: #343a40;
+        border-bottom-left-radius: 3px;
+    }
+    .message-sender {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin: 0 5px 5px 5px;
+    }
+    .chat-input-area {
+        display: flex;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+    .chat-input {
+        flex-grow: 1;
+        border-radius: 20px;
+        border: 1px solid #ced4da;
+        padding: 10px 20px;
+    }
+    .send-btn {
+        background-color: @themeColor;
+        color: white;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        border: none;
+        margin-left: 10px;
+        font-size: 1.5rem;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h4>Chat with @otherPerson.FullName</h4>
+        </div>
+        <div class="chat-box" id="chatBox">
+            <!-- الرسائل السابقة ستعرض هنا -->
+            @foreach (var msg in Model.ChatMessages)
+            {
+                var messageClass = msg.SenderId == currentUserId ? "sent" : "received";
+                <div class="message @messageClass">
+                    <div class="message-content">
+                        @msg.MessageContent
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="messageInput" class="chat-input" placeholder="Type a message..." />
+            <button id="sendButton" class="send-btn"><i class="bi bi-send-fill"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- إضافة مكتبة SignalR من CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+
+<!-- كود JavaScript الخاص بالعميل -->
+<script>
+    "use strict";
+
+    // --- 1. الإعداد والاتصال بالـ Hub ---
+    const consultationId = "@Model.Id";
+    const currentUserId = "@currentUserId";
+
+    // إنشاء اتصال مع الـ Hub الذي عرفناه في Program.cs
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/chatHub")
+        .build();
+
+    // --- 2. تعريف ماذا يحدث عند استقبال رسالة ---
+    // "ReceiveMessage" يجب أن تطابق الاسم المستخدم في ChatHub.cs
+    connection.on("ReceiveMessage", function (senderId, message) {
+        // إنشاء عناصر HTML للرسالة الجديدة
+        const msgDiv = document.createElement("div");
+        const contentDiv = document.createElement("div");
+
+        contentDiv.textContent = message;
+        contentDiv.classList.add("message-content");
+
+        msgDiv.appendChild(contentDiv);
+        msgDiv.classList.add("message");
+
+        // تحديد إذا كانت الرسالة مرسلة أم مستلمة لتطبيق الـ CSS الصحيح
+        if (senderId === currentUserId) {
+            msgDiv.classList.add("sent");
+        } else {
+            msgDiv.classList.add("received");
+        }
+
+        // إضافة الرسالة الجديدة إلى صندوق المحادثة
+        document.getElementById("chatBox").appendChild(msgDiv);
+
+        // جعل الشاشة تنزل لأسفل تلقائيًا لرؤية آخر رسالة
+        scrollToBottom();
+    });
+
+    // --- 3. بدء الاتصال والانضمام للمجموعة ---
+    connection.start().then(function () {
+        console.log("SignalR Connected.");
+        // بعد نجاح الاتصال، نطلب من الخادم أن يضمنا إلى مجموعة هذه المحادثة
+        connection.invoke("JoinGroup", consultationId).catch(function (err) {
+            return console.error(err.toString());
+        });
+        // تفعيل زر الإرسال بعد نجاح الاتصال
+        document.getElementById("sendButton").disabled = false;
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+
+    // --- 4. تعريف ماذا يحدث عند الضغط على زر الإرسال ---
+    document.getElementById("sendButton").addEventListener("click", function (event) {
+        sendMessage();
+        event.preventDefault();
+    });
+
+    // وأيضًا عند الضغط على Enter في مربع النص
+    document.getElementById("messageInput").addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault(); // منع السطر الجديد
+            sendMessage();
+        }
+    });
+
+    // --- 5. دالة إرسال الرسالة ---
+    function sendMessage() {
+        const messageInput = document.getElementById("messageInput");
+        const message = messageInput.value;
+
+        if (message.trim() === "") return; // لا ترسل رسالة فارغة
+
+        // استدعاء دالة "SendMessage" الموجودة في ChatHub.cs
+        connection.invoke("SendMessage", consultationId, currentUserId, message).catch(function (err) {
+            return console.error(err.toString());
+        });
+
+        // تفريغ مربع النص بعد الإرسال
+        messageInput.value = "";
+        messageInput.focus();
+    }
+
+    // --- 6. دالة مساعدة للنزول لأسفل ---
+    function scrollToBottom() {
+        const chatBox = document.getElementById("chatBox");
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // استدعاء الدالة عند تحميل الصفحة لضمان أننا نرى آخر الرسائل
+    window.onload = scrollToBottom;
+
+</script>

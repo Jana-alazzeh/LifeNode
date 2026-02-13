@@ -1,0 +1,41 @@
+﻿<section id="services" style="padding: 80px 0; background-color: var(--beige-light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-family: 'Georgia', serif; color: var(--primary-burgundy); font-weight: bold; font-size: 2.8rem;">Our Services</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card-figma text-center">
+                    <img src="~/images/service-blood.png" alt="Blood Donation">
+                    <h4>Blood Donation</h4>
+                    <p>Easily post blood donation requests and connect with donors.</p>
+                    <a asp-controller="BloodDonation" asp-action="Index" class="btn-figma">Get Involved</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card-figma text-center">
+                    <img src="~/images/service-equip.png" alt="Equipment">
+                    <h4>Equipment Exchange</h4>
+                    <p>Donate or borrow unused medical equipment.</p>
+                    <a asp-controller="Equipment" asp-action="Index" class="btn-figma">Get Involved</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card-figma text-center">
+                    <img src="~/images/service-consult.png" alt="Consultation">
+                    <h4>Consultation</h4>
+                    <p>Get initial medical guidance from professionals.</p>
+                    <a asp-controller="Consultation" asp-action="Index" class="btn-figma">Get Involved</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card-figma text-center">
+                    <img src="~/images/service-ai.png" alt="AI">
+                    <h4>AI Assistant</h4>
+                    <p>Intelligent assistant for general health questions.</p>
+                    <a asp-controller="AI" asp-action="Index" class="btn-figma">Get Involved</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

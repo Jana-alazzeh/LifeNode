@@ -1,0 +1,149 @@
+﻿@model IEnumerable<LifeNode.Models.BloodRequest>
+
+@{
+    ViewData["Title"] = "Blood Donation Requests";
+}
+
+<style>
+    .search-bar-container {
+        background-color: #D4A5A5;
+        border-radius: 20px;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .search-input {
+        flex-grow: 1;
+        border: none;
+        background: transparent;
+        font-size: 1.1rem;
+        color: #4A080E;
+    }
+    .search-input::placeholder {
+        color: #6a4044;
+    }
+    .search-input:focus {
+        outline: none;
+    }
+    .search-btn {
+        background-color: white;
+        color: #4A080E;
+        border-radius: 15px;
+        border: none;
+        padding: 10px 25px;
+        font-weight: bold;
+    }
+    .urgency-filter {
+        background: transparent;
+        border: none;
+        color: #4A080E;
+        font-weight: 500;
+    }
+
+    .request-card {
+        background-color: #4A080E;
+        color: white;
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: transform 0.2s ease-in-out;
+    }
+    .request-card:hover {
+        transform: translateY(-5px);
+    }
+    .blood-type-badge {
+        background-color: white;
+        color: #4A080E;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-weight: bold;
+        align-self: flex-start;
+    }
+    .card-title {
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 10px;
+    }
+    .card-info {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    .card-info i {
+        margin-right: 5px;
+    }
+    .details-btn {
+        background-color: white;
+        color: #4A080E;
+        border-radius: 10px;
+        text-align: center;
+        padding: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: auto; /* Pushes the button to the bottom */
+    }
+</style>
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 style="color: #4A080E; font-family: 'Georgia', serif;">Blood Donation Requests</h2>
+        <p class="text-muted">Find nearby requests and help quickly.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success d-flex align-items-center" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <div>@TempData["SuccessMessage"]</div>
+        </div>
+    }
+
+    <!-- Search and Filter Bar -->
+    <form asp-action="Index" method="get" class="mb-5">
+        <div class="search-bar-container">
+            <i class="bi bi-search" style="color: #4A080E;"></i>
+            <input type="text" name="searchQuery" class="search-input" placeholder="Search by city or hospital..." value="@Context.Request.Query["searchQuery"]" />
+
+            <select name="urgency" class="urgency-filter" onchange="this.form.submit()">
+                <option value="All" selected="@(Context.Request.Query["urgency"] == "All")">All Urgencies</option>
+                <option value="Normal" selected="@(Context.Request.Query["urgency"] == "Normal")">Normal</option>
+                <option value="Urgent" selected="@(Context.Request.Query["urgency"] == "Urgent")">Urgent</option>
+            </select>
+
+            <button type="submit" class="search-btn">Search</button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        @if (Model.Any())
+        {
+            @foreach (var request in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="request-card">
+                        <span class="blood-type-badge">@request.BloodType</span>
+                        <h5 class="card-title mt-3">@request.Location</h5>
+                        <div class="card-info my-2">
+                            <p class="mb-1"><i class="bi @(request.Urgency == "Urgent" ? "bi-alarm-fill text-danger" : "bi-hourglass-split")"></i> @request.Urgency</p>
+                            <p class="mb-1"><i class="bi bi-droplet-half"></i> Needs @request.RequiredUnits units</p>
+                            <p class="mb-0"><i class="bi bi-clock"></i> Posted @(DateTime.Now.Subtract(request.RequestDate).Days > 0 ? $"{DateTime.Now.Subtract(request.RequestDate).Days}d ago" : $"{DateTime.Now.Subtract(request.RequestDate).Hours}h ago")</p>
+                        </div>
+                        <a asp-action="Details" asp-route-id="@request.Id" class="details-btn">View Details</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center p-5">
+                <i class="bi bi-droplet-slash" style="font-size: 4rem; color: #4A080E;"></i>
+                <h4 class="mt-3" style="color: #4A080E;">No active requests found.</h4>
+                <p class="text-muted">Check back later or be the first to create a request if you need help.</p>
+                <a asp-action="Create" class="btn mt-2" style="background-color: #4A080E; color: white;">Create a Request</a>
+            </div>
+        }
+    </div>
+</div>

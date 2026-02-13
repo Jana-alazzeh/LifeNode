@@ -1,0 +1,97 @@
+﻿@model IEnumerable<LifeNode.Models.DoctorProfile>
+
+@{
+    ViewData["Title"] = "Find a Doctor";
+    var themeColor = "#4A080E";
+}
+
+<style>
+    .doctor-card {
+        background-color: white;
+        border-radius: 20px;
+        border: 2px solid #D4A5A5;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        text-align: center;
+        padding: 2rem 1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .doctor-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(74, 8, 14, 0.1);
+        border-color: @themeColor;
+    }
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: -70px auto 1rem auto;
+        border: 5px solid white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .doctor-name {
+        color: @themeColor;
+        font-family: 'Georgia', serif;
+        font-weight: bold;
+        font-size: 1.4rem;
+    }
+    .specialty-badge {
+        background-color: #D4A5A5;
+        color: @themeColor;
+        border-radius: 15px;
+        padding: 5px 15px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: inline-block;
+    }
+    .details-btn {
+        background-color: @themeColor;
+        color: white;
+        border-radius: 15px;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin-top: auto; /* يدفع الزر لأسفل البطاقة */
+        font-weight: bold;
+        transition: background-color 0.2s;
+    }
+    .details-btn:hover {
+        background-color: #630a12;
+        color: white;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 style="color: @themeColor; font-family: 'Georgia', serif; font-weight: 900;">Our Medical Experts</h2>
+        <p class="text-muted fs-5">Get professional advice from our trusted doctors.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="d-flex justify-content-center mb-5">
+        <div class="btn-group shadow-sm" role="group">
+            <a asp-action="Index" asp-route-specialty="" class="btn btn-outline-danger @(string.IsNullOrEmpty(Context.Request.Query["specialty"]) ? "active" : "")">All</a>
+            @foreach (var specialty in ViewBag.Specialties)
+            {
+                <a asp-action="Index" asp-route-specialty="@specialty" class="btn btn-outline-danger @(Context.Request.Query["specialty"] == specialty ? "active" : "")">@specialty</a>
+            }
+        </div>
+    </div>
+
+    <div class="row g-5 pt-4">
+        @foreach (var profile in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="doctor-card">
+                    <img src="@(string.IsNullOrEmpty(profile.ProfilePictureUrl ) ? "/images/default-doctor.png" : "/uploads/avatars/" + profile.ProfilePictureUrl)" class="profile-pic" alt="Dr. @profile.User.FullName" />
+                    <h4 class="doctor-name">Dr. @profile.User.FullName</h4>
+                    <span class="specialty-badge mb-3">@profile.Specialty</span>
+                    <p class="text-muted small">@profile.YearsOfExperience+ years of experience</p>
+                    <a asp-action="DoctorDetails" asp-route-id="@profile.UserId" class="details-btn mt-3">View Profile & Consult</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

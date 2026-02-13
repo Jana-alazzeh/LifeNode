@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LifeNode</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LifeNode.styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" alt="LifeNode Logo" width="30" class="me-2">
+                    <span style="color: white; font-family: 'Georgia', serif; font-size: 24px;">LifeNode</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav m-auto">
+                        <li class="nav-item"><a class="nav-link nav-link-custom" asp-controller="BloodDonation" asp-action="Index">Blood Donation</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-custom" asp-controller="Equipment" asp-action="Index">Equipment</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-custom" asp-controller="Consultation" asp-action="Index">Consultation</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-custom" asp-controller="Awareness" asp-action="Index">Awareness</a></li>
+                     @if (User.Identity.IsAuthenticated){
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" asp-controller="Consultation" asp-action="MyConsultations">My Consultations</a>
+                            </li>
+
+                     }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-dashboard-admin"
+                                   asp-controller="Admin" asp-action="Dashboard">
+                                    Admin Dashboard
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Doctor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-dashboard-doctor"
+                                   asp-controller="Consultation" asp-action="DoctorDashboard">
+                                     Doctor Dashboard
+                                </a>
+                            </li>
+                        }
+
+
+
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <partial name="_LoginPartial" /> <div class="ms-3 text-white">
+                            <i class="fas fa-sun me-2"></i> <span class="badge border">EN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer style="background-color: var(--primary-burgundy); padding: 60px 0 30px; font-size: 15px; color: var(--beige-light); border-top: 4px solid var(--accent-red); margin-top: 50px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg col-md-4 col-6" style="margin-bottom: 30px;">
+                    <h6 style="color: white; font-family: 'Georgia', serif; font-size: 18px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; font-weight: 700;">Services</h6>
+                    <ul style="padding-left: 0; list-style: none;">
+                        <li style="margin-bottom: 12px;"><a asp-controller="BloodDonation" asp-action="Index" style="color: var(--beige-light); text-decoration: none; transition: 0.3s;">Blood Donation</a></li>
+                        <li style="margin-bottom: 12px;"><a asp-controller="MedicalDevice" asp-action="Index" style="color: var(--beige-light); text-decoration: none; transition: 0.3s;">Equipment Exchange</a></li>
+                        <li style="margin-bottom: 12px;"><a asp-controller="Consultation" asp-action="Index" style="color: var(--beige-light); text-decoration: none; transition: 0.3s;">AI Medical Chat</a></li>
+                        <li style="margin-bottom: 12px;"><a asp-controller="Awareness" asp-action="Index" style="color: var(--beige-light); text-decoration: none; transition: 0.3s;">Health Awareness</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg col-md-4 col-6" style="margin-bottom: 30px;">
+                    <h6 style="color: white; font-family: 'Georgia', serif; font-size: 18px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; font-weight: 700;">Community</h6>
+                    <ul style="padding-left: 0; list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="#about" style="color: var(--beige-light); text-decoration: none;">About LifeNode</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="color: var(--beige-light); text-decoration: none;">Join as Volunteer</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="color: var(--beige-light); text-decoration: none;">Success Stories</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg col-md-4 col-6" style="margin-bottom: 30px;">
+                    <h6 style="color: white; font-family: 'Georgia', serif; font-size: 18px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; font-weight: 700;">Legal</h6>
+                    <ul style="padding-left: 0; list-style: none;">
+                        <li style="margin-bottom: 12px;"><a asp-controller="Home" asp-action="Privacy" style="color: var(--beige-light); text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="color: var(--beige-light); text-decoration: none;">Terms of Use</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="color: var(--beige-light); text-decoration: none;">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12 text-lg-end text-center mt-4 mt-lg-0" style="margin-bottom: 30px;">
+                    <a asp-controller="Home" asp-action="Index">
+                        <img src="~/images/logo.png" alt="LifeNode Logo" style="height: 70px; margin-bottom: 1rem; filter: brightness(1.2);">
+                    </a>
+                    <p style="font-size: 14px; color: var(--beige-light); line-height: 1.6;">
+                        A smart medical community platform developed to foster solidarity and speed up life-saving interventions.
+                        <br><strong>Zarqa University Project</strong>
+                    </p>
+                    <ul class="social-icons justify-content-center justify-content-lg-end" style="padding-left: 0; margin-top: 20px; list-style: none; display: flex;">
+                        <li style="margin-left: 15px;"><a href="#" class="social-link"><i class="bi bi-facebook"></i></a></li>
+                        <li style="margin-left: 15px;"><a href="#" class="social-link"><i class="bi bi-instagram"></i></a></li>
+                        <li style="margin-left: 15px;"><a href="#" class="social-link"><i class="bi bi-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr style="border-top-color: var(--beige-light); opacity: 0.2; margin: 30px 0;">
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p style="margin: 0; font-size: 14px; color: var(--beige-light); opacity: 0.8;">
+                        &copy; @DateTime.Now.Year <strong>LifeNode</strong>. All Rights Reserved. Developed by IT Students.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
