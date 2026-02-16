@@ -1,0 +1,85 @@
+﻿@model LifeNode.Models.DoctorProfile
+
+@{
+    ViewData["Title"] = "Dr. " + Model.User.FullName;
+    var themeColor = "#4A080E";
+}
+
+<style>
+    .profile-header {
+        background: linear-gradient(to top, @themeColor, #630a12);
+        color: white;
+        padding: 4rem 0 8rem 0;
+        text-align: center;
+    }
+    .profile-details-card {
+        background: white;
+        margin-top: -6rem;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        padding: 2rem;
+    }
+    .profile-pic-large {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .consult-btn {
+        background-color: @themeColor;
+        color: white;
+        border-radius: 15px;
+        font-weight: bold;
+        padding: 15px 40px;
+        border: none;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="profile-header">
+    <div class="container">
+        <img src="@(Model.ProfilePictureUrl ?? "/images/default-doctor.png")" alt="Dr. @Model.User.FullName" class="profile-pic-large" />
+        <h1 class="mt-3" style="font-family: 'Georgia', serif; font-weight: 900;">Dr. @Model.User.FullName</h1>
+        <h4 class="fw-normal opacity-75">@Model.Specialty</h4>
+    </div>
+</div>
+
+<div class="container">
+    <div class="profile-details-card">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="text-center mb-4">
+                    <h3 style="color: @themeColor; font-family: 'Georgia', serif;">About Me</h3>
+                    <p class="text-muted mt-3 fs-5">
+                        @Model.Bio
+                    </p>
+                </div>
+                <hr class="my-4" />
+                <div class="text-center">
+                    <h3 style="color: @themeColor; font-family: 'Georgia', serif;">Request a Consultation</h3>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-warning">@TempData["ErrorMessage"]</div>
+                    }
+
+                    <p class="text-muted">Ready to talk? Send a request to start a private conversation.</p>
+
+                    <form asp-action="RequestConsultation" method="post" class="mt-3">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="doctorId" value="@Model.UserId" />
+                        <button type="submit" class="consult-btn">
+                            <i class="bi bi-send"></i> Send Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

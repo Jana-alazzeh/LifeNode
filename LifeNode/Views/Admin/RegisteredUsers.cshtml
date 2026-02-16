@@ -1,0 +1,56 @@
+﻿@model IEnumerable<LifeNode.Models.UserWithRoleViewModel>
+
+
+<section style="padding: 100px 0; background-color: var(--beige-light); min-height: 100vh;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 style="font-family: 'Georgia', serif; color: var(--primary-burgundy); font-weight: bold;">Registered Community</h2>
+            <div class="badge p-3" style="background-color: var(--primary-burgundy); border-radius: 15px;">
+                Total Users: @Model.Count()
+            </div>
+        </div>
+
+        <div class="table-responsive shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            <table class="table table-hover" style="background-color: #D4A5A5; color: white;">
+                <thead style="background-color: var(--primary-burgundy); color: white;">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Blood Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.User.FullName</td>
+                            <td>@item.User.Email</td>
+                            <td>
+                                <span class="badge @(item.Role == "Admin" ? "bg-dark" : item.Role == "Doctor" ? "bg-primary" : "bg-info")">
+                                    @item.Role
+                                </span>
+                            </td>
+                            <td style="font-weight: bold; font-size: 1.1rem;">
+                                @(item.User.BloodType ?? "N/A")
+                            </td>
+                            <td>
+                                @if (item.Role == "Doctor")
+                                {
+                                    <span class="badge @(item.User.IsApproved ? "bg-success" : "bg-warning text-dark")">
+                                        @(item.User.IsApproved ? "Verified" : "Pending")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

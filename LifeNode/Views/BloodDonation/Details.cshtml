@@ -1,0 +1,112 @@
+﻿@model LifeNode.Models.BloodRequest
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<style>
+    .details-container {
+        background-color: #D4A5A5;
+        border-radius: 30px;
+        padding: 3rem;
+        color: #4A080E;
+        max-width: 800px;
+        margin: auto;
+    }
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c59292;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+    }
+    .details-title {
+        font-family: 'Georgia', serif;
+        font-weight: bold;
+        font-size: 2rem;
+    }
+    .blood-type-lg {
+        background-color: #4A080E;
+        color: white;
+        border-radius: 15px;
+        padding: 10px 20px;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    .info-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+    .info-row i {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        width: 30px;
+        text-align: center;
+    }
+    .contact-btn {
+        background-color: #4A080E;
+        color: white;
+        border-radius: 15px;
+        font-weight: bold;
+        padding: 15px;
+        border: none;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="mb-4">
+        <a asp-action="Index" style="color: #4A080E; text-decoration: none; font-weight: 500;">
+            <i class="bi bi-arrow-left"></i> Back to All Requests
+        </a>
+    </div>
+
+    <div class="details-container">
+        <div class="details-header">
+            <h2 class="details-title">@Model.Location</h2>
+            <span class="blood-type-lg">@Model.BloodType</span>
+        </div>
+
+        <div class="info-row">
+            <i class="bi bi-person"></i>
+            <div><strong>Patient:</strong> @Model.PatientName</div>
+        </div>
+        <div class="info-row">
+            <i class="bi bi-alarm-fill @(Model.Urgency == "Urgent" ? "text-danger" : "")"></i>
+            <div><strong>Urgency:</strong> @Model.Urgency</div>
+        </div>
+        <div class="info-row">
+            <i class="bi bi-droplet-half"></i>
+            <div><strong>Needs:</strong> @Model.RequiredUnits units</div>
+        </div>
+        <div class="info-row">
+            <i class="bi bi-calendar-event"></i>
+            <div><strong>Posted:</strong> @Model.RequestDate.ToString("MMMM dd, yyyy 'at' hh:mm tt")</div>
+        </div>
+        <div class="info-row">
+            <i class="bi bi-person-check"></i>
+            <div><strong>Posted By:</strong> @(Model.User?.FullName ?? "A LifeNode User")</div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.CaseDetails))
+        {
+            <div class="mt-4">
+                <h5 style="font-family: 'Georgia', serif;">Case Details</h5>
+                <p style="background-color: #fdfcf0a1; border-radius: 15px; padding: 15px;">
+                    @Model.CaseDetails
+                </p>
+            </div>
+        }
+
+        <div class="mt-5">
+            <a href="tel:@(Model.User?.PhoneNumber)" class="contact-btn">
+                <i class="bi bi-telephone-fill me-2"></i> Contact Requester
+            </a>
+        </div>
+    </div>
+</div>

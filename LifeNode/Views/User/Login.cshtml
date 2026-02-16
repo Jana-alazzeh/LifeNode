@@ -1,0 +1,75 @@
+﻿@{
+    Layout = null;
+}
+@model LifeNode.Models.LoginViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login - LifeNode</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #F5F5F5;
+        }
+
+        .auth-body {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="auth-card text-center shadow-lg">
+        <h2 class="mb-5" style="font-family: serif; font-weight: bold;">Welcome Back!</h2>
+
+      
+        <div asp-validation-summary="All" class="text-danger mb-3" style="font-size: 0.85rem; list-style:none;"></div>
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info shadow-sm" style="border-radius: 15px; background-color: #f8f9fa; border-left: 5px solid #4A080E; color: #4A080E;">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                @TempData["Message"]
+            </div>
+        }
+        <form asp-controller="User" asp-action="Login" method="post">
+            <div class="auth-input-group">
+                <i class="bi bi-envelope auth-icon"></i>
+                <input type="email" name="Email" class="form-control auth-input" placeholder="Email ID" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="bi bi-lock auth-icon"></i>
+                <input type="password" name="Password" class="form-control auth-input" placeholder="Password" required>
+            </div>
+
+            <div class="d-flex justify-content-between mb-4 px-2" style="font-size: 0.8rem;">
+                <div>
+                    
+                    <input type="checkbox" name="RememberMe" id="rem"> 
+                    <label for="rem">Remember me</label>
+                </div>
+                <a href="#" style="color: white; text-decoration: none;">Forget Password?</a>
+            </div>
+
+            <button type="submit" class="btn-auth-submit mb-4">Login</button>
+
+            <p style="font-size: 0.85rem;">
+                Don't have account? <a href="/User/Register" style="font-weight: bold; color: white;">Sign Up</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

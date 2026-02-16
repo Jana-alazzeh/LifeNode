@@ -1,0 +1,257 @@
+﻿@{
+    ViewData["Title"] = "AI Assistant";
+}
+
+<style>
+    /* تحسينات عامة للجسم */
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* حاوية الشات الرئيسية - تصميم زجاجي ناعم */
+    .chat-container {
+        max-width: 850px;
+        margin: 1rem auto;
+        background-color: #FDFCF0;
+        border: 1px solid rgba(74, 8, 14, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(74, 8, 14, 0.1);
+        display: flex;
+        flex-direction: column;
+        height: 80vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* رأس الشات (Header) */
+    .chat-header {
+        background-color: #4A080E;
+        color: #FDFCF0;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* منطقة الرسائل */
+    .chat-messages {
+        flex-grow: 1;
+        padding: 25px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background-image: radial-gradient(#4a080e05 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    /* تصميم الفقاعات المطور */
+    .message-bubble {
+        padding: 12px 18px;
+        border-radius: 18px;
+        max-width: 75%;
+        font-size: 0.95rem;
+        position: relative;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* رسائل المستخدم */
+    .user-message {
+        background: linear-gradient(135deg, #4A080E, #630a12);
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 4px 10px rgba(74, 8, 14, 0.2);
+    }
+
+    /* رسائل البوت */
+    .bot-message {
+        background-color: #EEDADA; /* درجة وردي أعمق قليلاً للقراءة */
+        color: #4A080E;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+        border: 1px solid rgba(74, 8, 14, 0.05);
+    }
+
+    /* منطقة الإدخال */
+    .chat-input-area {
+        padding: 15px 25px;
+        background-color: white;
+        border-top: 1px solid rgba(74, 8, 14, 0.1);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    #userInput {
+        border-radius: 50px;
+        border: 2px solid #eee;
+        padding: 10px 20px;
+        transition: all 0.3s;
+    }
+
+    #userInput:focus {
+        border-color: #4A080E;
+        box-shadow: 0 0 0 0.2rem rgba(74, 8, 14, 0.1);
+        outline: none;
+    }
+
+    #sendButton {
+        background-color: #4A080E;
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        border: none;
+    }
+
+    #sendButton:hover {
+        transform: scale(1.1);
+        background-color: #630a12;
+    }
+
+    /* شاشة البداية */
+    #initial-view {
+        margin: auto;
+        text-align: center;
+        opacity: 0.8;
+    }
+
+    #robot-icon {
+        width: 120px;
+        filter: drop-shadow(0 5px 15px rgba(74, 8, 14, 0.2));
+        animation: float 4s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+    }
+
+    /* مؤشر الكتابة */
+    #typing-indicator {
+        display: none;
+        align-self: flex-start;
+        font-size: 0.85rem;
+        color: #4A080E;
+        margin-left: 10px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="chat-container">
+        <div class="chat-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" width="35" alt="Nodey">
+            <h5 class="mb-0" style="font-family: 'Georgia', serif;">Medical Assistant - Nodey</h5>
+        </div>
+
+        <div class="chat-messages" id="chat-window">
+            <div id="initial-view">
+                <img id="robot-icon" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Bot Icon" />
+                <h3 class="mt-4" style="color: #4A080E;">Welcome back!</h3>
+                <p class="text-muted">I'm here to assist with your medical inquiries.</p>
+            </div>
+        </div>
+
+        <div id="typing-indicator">
+            <span class="spinner-grow spinner-grow-sm"></span> Nodey is thinking...
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="userInput" class="form-control" placeholder="Type your health question..." autocomplete="off">
+            <button id="sendButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-send-fill" viewBox="0 0 16 16">
+                  <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.001.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+@* 3. الكود البرمجي (JavaScript ) لتشغيل الشات *@
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sendButton = document.getElementById('sendButton');
+            const userInput = document.getElementById('userInput');
+            const chatWindow = document.getElementById('chat-window');
+            const initialView = document.getElementById('initial-view');
+            const typingIndicator = document.getElementById('typing-indicator');
+
+            // --- دالة لإضافة رسالة إلى الشاشة ---
+            function addMessage(message, sender) {
+                // إخفاء شاشة البداية عند إضافة أول رسالة
+                if (initialView) {
+                    initialView.style.display = 'none';
+                }
+
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message-bubble ${sender}-message`;
+                messageDiv.textContent = message;
+                chatWindow.appendChild(messageDiv);
+
+                // تحريك السكرول إلى آخر رسالة
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+
+            // --- دالة لإرسال السؤال إلى السيرفر ---
+            async function sendMessage() {
+                const question = userInput.value.trim();
+                if (question === "") return;
+
+                // إضافة رسالة المستخدم للشاشة
+                addMessage(question, 'user');
+                userInput.value = ''; // تفريغ حقل الإدخال
+
+                // إظهار مؤشر الكتابة
+                typingIndicator.style.display = 'block';
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+
+                try {
+                    const response = await fetch('/AiBot/Ask', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ question: question })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok.');
+                    }
+
+                    const data = await response.json();
+
+                    // إخفاء مؤشر الكتابة
+                    typingIndicator.style.display = 'none';
+
+                    // إضافة جواب البوت للشاشة
+                    addMessage(data.response, 'bot');
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    typingIndicator.style.display = 'none';
+                    addMessage("Sorry, something went wrong on my end. Please try again.", 'bot');
+                }
+            }
+
+            // --- ربط الأحداث ---
+            sendButton.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,137 @@
+﻿@model LifeNode.Models.BloodRequest
+
+@{
+    ViewData["Title"] = "Create Blood Donation Request";
+}
+
+<style>
+    /* Simple styles to match the design. You can move them to a central CSS file. */
+    .form-container {
+        background-color: #D4A5A5; /* Light pink from your design */
+        border-radius: 30px;
+        padding: 2rem 3rem;
+        color: #4A080E; /* Dark burgundy */
+        max-width: 800px;
+        margin: auto;
+    }
+    .form-label-icon {
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+    .form-label-icon i {
+        font-size: 1.2rem;
+        margin-right: 10px;
+    }
+    .custom-input {
+        background-color: #FDFCF0;
+        border-radius: 15px;
+        border: 1px solid #ced4da;
+        padding: 10px 15px;
+        width: 100%;
+    }
+    .main-submit-btn {
+        background-color: #4A080E;
+        color: white;
+        border-radius: 15px;
+        font-weight: bold;
+        padding: 12px 30px;
+        border: none;
+    }
+    .cancel-btn {
+        background-color: #FDFCF0;
+        color: #4A080E;
+        border-radius: 15px;
+        font-weight: bold;
+        padding: 12px 30px;
+        border: 1px solid #4A080E;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 style="color: #4A080E; font-family: 'Georgia', serif;">Create Blood Donation Request</h2>
+        <p class="text-muted">Fill in the details below to post a new request.</p>
+    </div>
+
+    <div class="form-container">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row align-items-center mb-3">
+                <div class="col-md-3">
+                    <label asp-for="PatientName" class="form-label-icon"><i class="bi bi-person"></i> Patient Name</label>
+                </div>
+                <div class="col-md-9">
+                    <input asp-for="PatientName" class="custom-input" placeholder="Enter patient's full name" />
+                    <span asp-validation-for="PatientName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+                <div class="col-md-3">
+                    <label asp-for="BloodType" class="form-label-icon"><i class="bi bi-droplet-fill"></i> Blood Type</label>
+                </div>
+                <div class="col-md-9">
+                    <select asp-for="BloodType" class="custom-input">
+                        <option value="">-- Select Blood Type --</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                    <span asp-validation-for="BloodType" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+                <div class="col-md-3">
+                    <label asp-for="Urgency" class="form-label-icon"><i class="bi bi-alarm"></i> Urgency</label>
+                </div>
+                <div class="col-md-9">
+                    <select asp-for="Urgency" class="custom-input">
+                        <option value="Normal">Normal</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                    <span asp-validation-for="Urgency" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+                <div class="col-md-3">
+                    <label asp-for="Location" class="form-label-icon"><i class="bi bi-hospital"></i> Hospital/Location</label>
+                </div>
+                <div class="col-md-9">
+                    <input asp-for="Location" class="custom-input" placeholder="e.g., Al Bashir Hospital, Amman" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+                <div class="col-md-3">
+                    <label asp-for="RequiredUnits" class="form-label-icon"><i class="bi bi-file-medical"></i> Required Units</label>
+                </div>
+                <div class="col-md-9">
+                    <input asp-for="RequiredUnits" type="number" class="custom-input" placeholder="e.g., 2 units" />
+                    <span asp-validation-for="RequiredUnits" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a asp-action="Index" class="cancel-btn">Cancel</a>
+                <button type="submit" class="main-submit-btn">Submit Request</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

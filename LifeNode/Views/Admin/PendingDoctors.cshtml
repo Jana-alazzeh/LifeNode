@@ -1,0 +1,75 @@
+﻿@model IEnumerable<LifeNode.Models.ApplicationUser>
+
+<section style="padding: 100px 0; background-color: var(--beige-light); min-height: 100vh;">
+    <div class="container">
+        <h2 style="font-family: 'Georgia', serif; color: var(--primary-burgundy); font-weight: bold; margin-bottom: 40px;">Manage Doctor Access</h2>
+
+        <div class="table-responsive shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            <table class="table table-hover" style="background-color: #D4A5A5; color: white;">
+                <thead style="background-color: var(--primary-burgundy); color: white;">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Specialty</th>
+                        <th>Status</th> @* عمود جديد للحالة *@
+                        <th>Certificate</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doctor in Model)
+                    {
+                        <tr>
+                            <td>@doctor.FullName</td>
+                            <td>@doctor.Specialty</td>
+                            <td>
+                                @if (doctor.IsApproved)
+                                {
+                                    <span class="badge bg-success" style="border-radius: 5px;">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark" style="border-radius: 5px;">Pending Review</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(doctor.MedicalLicense))
+                                {
+                                    <a href="~/uploads/@doctor.MedicalLicense" target="_blank" class="btn btn-sm"
+                                       style="background-color: #4A080E; color: white; border-radius: 10px;">
+                                        <i class="bi bi-file-earmark-pdf"></i> View Certificate
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">No File</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="ToggleApproval" method="post">
+                                    <input type="hidden" name="userId" value="@doctor.Id" />
+
+                                    @if (doctor.IsApproved)
+                                    {
+                                        @* زر سحب الموافقة باللون الأحمر *@
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                                style="border-radius: 10px; font-weight: bold;">
+                                            Revoke Access
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        @* زر الموافقة باللون البيج المعتاد *@
+                                        <button type="submit" class="btn btn-sm"
+                                                style="background-color: #DADACB; color: #4A080E; border-radius: 10px; font-weight: bold;">
+                                            Approve
+                                        </button>
+                                    }
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

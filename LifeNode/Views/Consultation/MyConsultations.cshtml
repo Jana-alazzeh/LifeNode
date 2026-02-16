@@ -1,0 +1,73 @@
+﻿@model IEnumerable<LifeNode.Models.ConsultationRequest>
+
+@{
+    ViewData["Title"] = "My Consultations";
+    var themeColor = "#4A080E";
+}
+
+<style>
+    .request-row {
+        background-color: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .status-badge {
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 500;
+        color: white;
+    }
+    .status-pending { background-color: #ffc107; color: #343a40; }
+    .status-approved { background-color: #28a745; }
+    .status-rejected { background-color: #dc3545; }
+</style>
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 style="color: @themeColor; font-family: 'Georgia', serif;">My Consultation History</h2>
+        <p class="text-muted">Track your requests and access your active conversations.</p>
+    </div>
+
+    @if (Model.Any())
+    {
+        @foreach (var request in Model)
+        {
+            <div class="request-row">
+                <div>
+                    <h5 class="mb-1">Request to Dr. @request.Doctor.FullName</h5>
+                    <small class="text-muted">Sent on @request.RequestDate.ToString("MMM dd, yyyy")</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    @if (request.Status == RequestStatus.Approved)
+                    {
+                        <span class="status-badge status-approved me-3">Approved</span>
+                        <a asp-controller="Chat" asp-action="Room" asp-route-consultationId="@request.Id" class="btn" style="background-color: @themeColor; color: white;">
+                            <i class="bi bi-chat-dots-fill"></i> Open Chat
+                        </a>
+                    }
+                    else if (request.Status == RequestStatus.Pending)
+                    {
+                        <span class="status-badge status-pending">Pending Approval</span>
+                    }
+                    else // Rejected
+                    {
+                        <span class="status-badge status-rejected">Rejected</span>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center p-5" style="background-color: #f8f9fa; border-radius: 20px;">
+            <h4>You haven't sent any consultation requests yet.</h4>
+            <p class="text-muted">Find a doctor and start a conversation to get the help you need.</p>
+            <a asp-controller="Consultation" asp-action="Index" class="btn mt-3" style="background-color: @themeColor; color: white; padding: 10px 30px;">Find a Doctor</a>
+        </div>
+    }
+</div>

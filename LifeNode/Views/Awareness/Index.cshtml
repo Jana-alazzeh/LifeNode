@@ -1,0 +1,39 @@
+﻿@model IEnumerable<LifeNode.Models.AwarenessArticle>
+
+@{
+    ViewData["Title"] = "Health Awareness";
+}
+
+<section style="padding: 100px 0; background-color: var(--beige-light); min-height: 100vh;">
+    <div class="container" style="max-width: 900px;">
+
+        <div class="text-center mb-5">
+            <h1 style="font-family: 'Georgia', serif; color: var(--primary-burgundy); font-weight: bold; font-size: 2.8rem;">Health Awareness</h1>
+            <p style="color: var(--primary-burgundy); font-size: 1.1rem; opacity: 0.8;">Simple and reliable health tips for everyone.</p>
+        </div>
+
+        <div class="awareness-list">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <div class="awareness-card shadow-sm">
+                        <img src="@item.ImagePath" alt="@item.Title">
+                        
+                        <div class="awareness-content">
+                            <h3>@item.Title</h3>
+                            <p>@item.ShortDescription</p>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center p-5">
+                    <p style="color: var(--primary-burgundy);">No articles available at the moment. Stay tuned!</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>

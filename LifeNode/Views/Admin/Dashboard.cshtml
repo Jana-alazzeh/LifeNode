@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section style="background-color: #F5F5F5; min-height: 100vh; padding: 60px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 style="color: #4A080E; font-family: 'Georgia', serif; font-weight: bold; font-size: 2.5rem;">Admin Dashboard</h1>
+            <p style="color: #6D4C41;">System Overview & Statistics</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            @* كرت المستخدمين *@
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="mini-card shadow-sm">
+                    <div class="mini-icon" style="background-color: #4A080E;"><i class="bi bi-people"></i></div>
+                    <h2 class="counter">@(ViewBag.TotalUsersCount ?? 0)</h2>
+                    <p>Users</p>
+                    <a asp-action="RegisteredUsers" class="mini-btn">Manage</a>
+                </div>
+            </div>
+
+            @* كرت الأطباء *@
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="mini-card shadow-sm">
+                    <div class="mini-icon" style="background-color: #D4A5A5;"><i class="bi bi-person-badge"></i></div>
+                    <h2 class="counter">@(ViewBag.PendingDoctorsCount ?? 0)</h2>
+                    <p>Pending</p>
+                    <a asp-action="PendingDoctors" class="mini-btn" style="background-color: #D4A5A5;">Verify</a>
+                </div>
+            </div>
+
+            @* كرت الدم *@
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="mini-card shadow-sm">
+                    <div class="mini-icon" style="background-color: #8B0000;"><i class="bi bi-droplet"></i></div>
+                    <h2 class="counter">@(ViewBag.BloodRequestsCount ?? 0)</h2>
+                    <p>Requests</p>
+                    <a asp-controller="BloodDonation" asp-action="PendingApproval" class="mini-btn" style="background-color: #8B0000;">View</a>
+                </div>
+            </div>
+
+            @* كرت المعدات *@
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="mini-card shadow-sm">
+                    <div class="mini-icon" style="background-color: #2C3E50;"><i class="bi bi-tools"></i></div>
+                    <h2 class="counter">@(ViewBag.MedicalEquipmentCount ?? 0)</h2>
+                    <p>Items</p>
+                    <a asp-controller="Equipment" asp-action="PendingApproval" class="mini-btn" style="background-color: #2C3E50;">Manage Items</a>
+                   
+                </div>
+            </div>
+
+            @* كرت الاستشارات *@
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="mini-card shadow-sm">
+                    <div class="mini-icon" style="background-color: #E67E22;"><i class="bi bi-chat-left-text"></i></div>
+                    <h2 class="counter">@(ViewBag.PendingConsultations ?? 0)</h2>
+                    <p>Inbox</p>
+                    <a asp-action="PendingConsultations" class="mini-btn" style="background-color: #E67E22;">Reply</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .mini-card {
+        background-color: #D9d9d9d9; /* البيج الناعم */
+        border-radius: 20px;
+        padding: 20px 10px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(74, 8, 14, 0.1);
+    }
+    .mini-card:hover { transform: translateY(-5px); }
+    .mini-icon {
+        width: 45px; height: 45px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 15px; color: white; font-size: 1.2rem;
+    }
+    .counter { font-size: 1.8rem; font-weight: bold; color: #4A080E; margin-bottom: 5px; }
+    .mini-card p { font-size: 0.85rem; color: #555; margin-bottom: 15px; font-weight: 500; }
+    .mini-btn {
+        background-color: #4A080E; color: white; text-decoration: none;
+        padding: 6px 15px; border-radius: 10px; font-size: 0.75rem;
+        display: inline-block; transition: opacity 0.3s;
+    }
+    .mini-btn:hover { color: white; opacity: 0.8; }
+</style>

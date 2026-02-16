@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using LifeNode.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+@if (SignInManager.IsSignedIn(User))
+{
+  
+        var user = await UserManager.GetUserAsync(User);
+  
+
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom"
+           asp-controller="Profile"
+           asp-action="Index"
+           title="Profile">
+            Hello @user?.FullName!
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <form asp-controller="User" asp-action="Logout" method="post">
+            <button type="submit"
+                    class="nav-link btn btn-link nav-link-custom border-0">
+                Logout
+            </button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom"
+           asp-controller="User"
+           asp-action="Register">
+            Register
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom"
+           asp-controller="User"
+           asp-action="Login">
+            Login
+        </a>
+    </li>
+}
+</ul>

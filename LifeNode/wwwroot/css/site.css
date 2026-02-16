@@ -1,0 +1,432 @@
+﻿/* استيراد الخط العصري للنصوص البرمجية */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-burgundy: #500B0B;
+    --accent-red: #800000;
+    --beige-light: #F5F5F5;
+    --text-dark: #330000;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F5F5F5;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    padding-top: 70px;
+}
+
+
+/* تعديل توحيد اللون للوجو */
+.navbar-brand span {
+    font-family: 'Poppins', sans-serif;
+    color: var(--beige-light) !important;
+    font-weight: bold;
+    font-size: 24px !important;
+    margin-left: 10px;
+}
+/* الناف بار: نحيف، احترافي، وبألوانك الدقيقة */
+.navbar-custom {
+    background-color: var(--primary-burgundy);
+    padding: 2px 20px !important; /* زيادة المسافة الجانبية والعلوية */
+    min-height: 60px !important; /* رفع الارتفاع من 55 لـ 70 */
+    border-bottom: 2px solid var(--accent-red);
+    /* --- الإضافات لجعل الناف ثابت --- */
+    position: fixed; /* تثبيت العنصر في مكانه */
+    top: 0; /* الالتصاق بأعلى الصفحة */
+    z-index: 1000; /* لضمان ظهوره فوق كل الأقسام الأخرى */
+    transition: all 0.3s ease; /* حركة ناعمة */
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+
+.nav-link-custom {
+    color: var(--beige-light) !important; /* لون النص بيج كما في طلبك */
+    font-weight: 500;
+    transition: 0.3s ease;
+    font-size: 1.05rem !important; /* خط أكبر قليلاً */
+    line-height: 70px; /* يجب أن يطابق الـ min-height الجديد للتوسط */
+    padding: 0 10px !important;
+  
+}
+
+.navbar-nav {
+    flex-wrap: nowrap;
+}
+
+.nav-link {
+    white-space: nowrap;
+}
+
+
+    .nav-link-custom:hover {
+        color: white !important;
+        text-shadow: 0 0 5px rgba(255,255,255,0.3);
+    }
+
+/* تنسيق الأزرار لتبدو تماماً مثل الصورة التي أرسلتِها */
+.btn-primary-custom {
+    background-color: var(--primary-burgundy);
+    color: white !important;
+    border-radius: 5px;
+    padding: 12px 35px;
+    border: none;
+    font-weight: 500;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-outline-custom {
+    background-color: transparent;
+    color: var(--primary-burgundy) !important;
+    border: 2px solid var(--primary-burgundy);
+    border-radius: 5px;
+    padding: 12px 35px;
+    font-weight: 500;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--accent-red);
+    transform: translateY(-2px);
+}
+
+.btn-outline-custom:hover {
+    background-color: rgba(80, 11, 11, 0.05);
+    transform: translateY(-2px);
+}
+/* إزالة الفراغات بين الأقسام والفوتر */
+#services, #about, footer {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* لضمان التلاحم التام بين نهاية آخر قسم وبداية الفوتر */
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+/* إذا كان قسم الخدمات هو الأخير قبل الفوتر */
+#services {
+    padding-bottom: 80px; /* مسافة داخلية فقط للجمالية */
+}
+
+footer {
+    border-top: none !important; /* إذا كان الخط الرمادي عامل فراغ بصري */
+}
+
+/* ضبط اللوجو ليتناسب مع النحافة الجديدة */
+.navbar-brand img {
+    height: 52px !important; /* تكبير بسيط من 42 لـ 52 */
+    width: auto;
+    margin-right: 10px;
+}
+/* --- تنسيقات قسم الخدمات (Services Section) --- */
+.service-card-figma {
+    background-color: #C68E8E; /* اللون الوردي من تصميم Figma */
+    border-radius: 35px; /* الزوايا المستديرة الكبيرة */
+    padding: 30px 20px;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .service-card-figma:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .service-card-figma img {
+        border-radius: 20px;
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+.btn-figma {
+    background-color: var(--primary-burgundy);
+    color: white !important;
+    border-radius: 12px;
+    padding: 8px 25px;
+    margin-top: auto; /* لضمان محاذاة الأزرار في الأسفل */
+    text-decoration: none;
+}
+
+.about-accordion .accordion-item {
+    background-color: transparent;
+    border: none;
+    margin-bottom: 18px;
+}
+
+.about-accordion .accordion-button {
+    background-color: var(--primary-burgundy) !important;
+    color: var(--beige-light) !important;
+    border-radius: 18px !important;
+    padding: 22px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+    .about-accordion .accordion-button:not(.collapsed) {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+.about-accordion .accordion-body {
+    background-color: #C68E8E;
+    color: var(--primary-burgundy);
+    padding: 22px;
+    line-height: 1.7;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+}
+
+.about-list {
+    padding-left: 18px;
+    margin-bottom: 0;
+}
+
+    .about-list li {
+        margin-bottom: 8px;
+    }
+/* لون سهم الأكورديون */
+.about-accordion .accordion-button::after {
+    filter: brightness(0) saturate(100%) invert(92%) sepia(15%) saturate(300%) hue-rotate(340deg);
+    opacity: 1;
+    transform: scale(1.2); /* يكبر السهم شوي */
+}
+
+/* لما يكون مفتوح */
+.about-accordion .accordion-button:not(.collapsed)::after {
+    transform: rotate(180deg) scale(1.2);
+    filter: brightness(0) saturate(100%) invert(92%) sepia(15%) saturate(300%) hue-rotate(340deg);
+}
+
+/* إزالة أي أزرق عند التركيز */
+.about-accordion .accordion-button:focus {
+    box-shadow: none;
+}
+.social-link i {
+    color: var(--beige-light); /* لضمان ظهور الأيقونة باللون البيج داخل الدائرة */
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.social-link:hover i {
+    color: var(--primary-burgundy); /* تنعكس الألوان عند التمرير */
+}
+/* تغيير لون سهم الـ Accordion للون البيج */
+.about-accordion .accordion-button::after {
+    filter: invert(87%) sepia(9%) saturate(415%) border-left-color(0deg) hue-rotate(12deg) brightness(93%) contrast(85%);
+    /* هذا الفلتر يحول اللون الأزرق الافتراضي للون يقارب البيج #DADACB */
+}
+
+/* التأكد من شكل الزر وهو مغلق */
+.about-accordion .accordion-button.collapsed {
+    background-color: var(--primary-burgundy) !important;
+    color: var(--beige-light) !important;
+    border-radius: 15px !important;
+}
+
+/* إزالة التوهج الأزرق عند الضغط */
+.about-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0,0,0,.125);
+}
+/* تنسيق البطاقات العريضة (Index) */
+.awareness-card {
+    background-color: #C68E8E; /* اللون الوردي من تصميمك */
+    border-radius: 40px; /* زوايا مستديرة كبيرة */
+    padding: 25px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s ease;
+    border: none;
+}
+
+    .awareness-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(80, 11, 11, 0.2) !important;
+    }
+
+    .awareness-card img {
+        width: 280px; /* حجم الصورة كما في Figma */
+        height: 200px;
+        object-fit: cover;
+        border-radius: 30px;
+        background-color: white;
+        margin-right: 30px;
+    }
+
+.awareness-content {
+    flex: 1;
+}
+
+    .awareness-content h3 {
+        font-family: 'Georgia', serif;
+        color: var(--primary-burgundy);
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .awareness-content p {
+        color: white; /* نص الوصف باللون الأبيض للوضوح */
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+.btn-read-more {
+    background-color: var(--primary-burgundy);
+    color: white !important;
+    border-radius: 12px;
+    padding: 10px 25px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+    .btn-read-more:hover {
+        background-color: var(--accent-red);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+/* تنسيق الحرف الأول الكبير بلمسة LifeNode */
+.article-body .drop-cap-custom::first-letter {
+    font-family: 'Georgia', serif;
+    float: left;
+    font-size: 4.5rem;
+    line-height: 1;
+    font-weight: bold;
+    margin-right: 15px;
+    color: var(--primary-burgundy);
+    padding: 5px;
+}
+
+/* تحسين شكل الصور في الميديا */
+.col-lg-4 img {
+    transition: transform 0.4s ease;
+}
+
+    .col-lg-4 img:hover {
+        transform: scale(1.03);
+    }
+:root {
+    --burgundy-dark: #4A080E; /* لون الكارد الأساسي */
+    --burgundy-light: #8E4A4E; /* لون الحقول */
+    --beige-bg: #F5F5F5; /* لون الخلفية العامة */
+    --beige-text: #F2E8DA; /* لون الزر والنصوص الفاتحة */
+}
+
+.auth-body {
+    background-color: var(--beige-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* الكرت الرئيسي */
+.auth-card {
+    background-color: var(--burgundy-dark);
+    border-radius: 50px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    color: white;
+}
+
+/* الحقول الوردية/البرغندية الفاتحة */
+.auth-input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.auth-input {
+    background-color: var(--burgundy-light) !important;
+    border: none !important;
+    border-radius: 50px !important;
+    color: white !important;
+    padding: 12px 20px 12px 50px !important; /* مساحة للأيقونة */
+    width: 100%;
+}
+
+    .auth-input::placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+/* الأيقونات داخل الحقول */
+.auth-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* الزر البيج البيضاوي */
+.btn-auth-submit {
+    background-color: var(--beige-text);
+    color: var(--burgundy-dark);
+    border-radius: 50px;
+    padding: 8px 35px;
+    font-weight: bold;
+    border: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+    .btn-auth-submit:hover {
+        transform: scale(1.05);
+        background-color: white;
+    }
+
+/* Admin dashboard link */
+.nav-dashboard-admin {
+    color: #ffd6d6 !important;
+    font-weight: 600;
+    position: relative;
+}
+
+    .nav-dashboard-admin::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        bottom: 2px;
+        width: 80%;
+        height: 2px;
+        background-color: #ffd6d6;
+        border-radius: 2px;
+    }
+
+/* Doctor dashboard link */
+.nav-dashboard-doctor {
+    color: #d6f2f2 !important;
+    font-weight: 600;
+    position: relative;
+}
+
+    .nav-dashboard-doctor::after {
+        content: "";
+        position: absolute;
+        left: 20%;
+        bottom: 2px;
+        width: 60%;
+        height: 2px;
+        background-color: #d6f2f2;
+        border-radius: 2px;
+    }
+
+
